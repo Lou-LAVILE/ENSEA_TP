@@ -7,7 +7,7 @@
 import numpy as np
 import matplotlib.pyplot as plt
 import control as ctrl
-import csv_reader as csv
+#import csv_reader as csv
 
 
 def graph_Bode(H, title, color):
