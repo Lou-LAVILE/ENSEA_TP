@@ -31,9 +31,8 @@ extern "C" {
 #include <stdlib.h>
 
 #include "stm32l4xx_hal.h"
-#include "fonts.h"
-#include "ssd1315.h"
-
+#include "tim.h"
+#include "encoder.h"
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 

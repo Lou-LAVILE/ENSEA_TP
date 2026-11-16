@@ -1,14 +1,16 @@
 /*
  * utils.h
  *
- *  Created on: 15 nov. 2026
- *      Author: redwo
+ *  Created on: Apr 26, 2024
+ *      Author: antotauv
  */
 
-#ifndef INC_UTILS_H_
-#define INC_UTILS_H_
+#ifndef INC_TP1_H_
+#define INC_TP1_H_
 
-void setup(void);
-void loop(void);
+void aff_mesure(int32_t mesure);
+void setup();
+void loop();
 
-#endif /* INC_UTILS_H_ */
+#define BUFFER_SIZE 128
+#endif /* INC_TP1_H_ */

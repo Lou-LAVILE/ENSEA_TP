@@ -24,6 +24,8 @@
 #include "tim.h"
 #include "usart.h"
 #include "gpio.h"
+#include "utils.h"
+#include "encoder.h"
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
@@ -121,7 +123,7 @@ int main(void)
   while (1)
   {
     /* USER CODE END WHILE */
-	 loop();
+	  loop();
     /* USER CODE BEGIN 3 */
   }
   /* USER CODE END 3 */
