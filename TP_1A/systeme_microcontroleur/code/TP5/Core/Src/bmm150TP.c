@@ -8,6 +8,7 @@
 #include "main.h"
 #include "bmm150.h"
 #include <math.h>
+
 #define CHIP_ID_ADRESS 0x40
 #define CHIP_ID_VALUE 0x32
 
@@ -33,21 +34,23 @@ uint8_t initDriverBMM150(SPI_HandleTypeDef * param){
 }
 
 uint8_t readOneRegister(uint8_t adress){
-	uint8_t dataToSend=adress;			// A modifier : le MSB de l'adresse doit forcément valoir 1.
+	uint8_t dataToSend=(adress|0x80);
+	// A modifier : le MSB de l'adresse doit forcément valoir 1.
 	uint8_t receiveBuffer=0;
-	                                // Mise à 0 de la ligne de chip select
-	                               // Transmission de l'adresse modifié dans dataToSend
-	                               // Réception d'un seul octet 
-	                               // Mise à 1 de la ligne de chip select.
+	HAL_GPIO_WritePin(SPI_CS_GPIO_Port,SPI_CS_Pin, 0);			// Mise à 0 de la ligne de chip select
+	HAL_SPI_Transmit(localSPIHandler, &dataToSend, 1, -1);      // Transmission de l'adresse modifié dans dataToSend
+	HAL_SPI_Receive(localSPIHandler, &receiveBuffer, 1, -1);    // Réception d'un seul octet
+	HAL_GPIO_WritePin(SPI_CS_GPIO_Port,SPI_CS_Pin, 1);    		// Mise à 1 de la ligne de chip select.
 	return receiveBuffer;
 }
 
 void readManyRegister(uint8_t adress, int8_t * pData, uint8_t size){
-	uint8_t dataToSend=adress;			// A modifier : le MSB de l'adresse doit forcément valoir 1.
-	                                // Mise à 0 de la ligne de chip select
-	                               // Transmission de l'adresse modifié dans dataToSend (1 seul octet)
-	                               // Réception de size octets 
-	                               // Mise à 1 de la ligne de chip select.
+	uint8_t dataToSend=(adress|0x80);						// A modifier : le MSB de l'adresse doit forcément valoir 1.
+	uint8_t receiveBuffer=0;
+	HAL_GPIO_WritePin(SPI_CS_GPIO_Port,SPI_CS_Pin,0);		// Mise à 0 de la ligne de chip select
+	HAL_SPI_Transmit(localSPIHandler, &dataToSend, 1, -1);	// Transmission de l'adresse modifié dans dataToSend (1 seul octet)
+	HAL_SPI_Receive(localSPIHandler, &receiveBuffer, 6, -1);// Réception de size octets
+	HAL_GPIO_WritePin(SPI_CS_GPIO_Port,SPI_CS_Pin,1); 		// Mise à 1 de la ligne de chip select.
 }
 
 void writeOneRegister(uint8_t adress, uint8_t value){
@@ -68,7 +71,7 @@ uint8_t checkForBMM150Connection(){
 		printf("BMM150 connected \r\n");
 		return 1;
 	}
-	printf("BMM150 connection failed");
+	printf("BMM150 connection failed\r\n");
 	return -1;
 }
 
